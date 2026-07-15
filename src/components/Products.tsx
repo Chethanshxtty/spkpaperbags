@@ -10,6 +10,7 @@ interface Product {
     type: 'best' | 'printed';
   };
   colorClass: string;
+  imageSrc?: string;
 }
 
 export default function Products() {
@@ -34,13 +35,14 @@ export default function Products() {
       colorClass: 'bg-[#cfad7c]',
     },
     {
-      name: 'Grocery Kraft Bag – Large',
-      spec: '35×45 cm · Twisted Handle',
-      desc: 'Heavy-duty bag with twisted rope handles for textiles and footwear.',
-      pricePerPiece: '₹7.00',
-      pricePerKg: '₹110.00',
-      pcsPerKg: '~22',
+      name: 'Twisted Handle Kraft Bag — Large',
+      spec: '40×30×15 cm · Gusseted',
+      desc: 'Gusseted, 40×30×15 cm, rope-twisted handles. For boutique & bulk grocery buying.',
+      pricePerPiece: '₹8.00',
+      pricePerKg: '₹115.00',
+      pcsPerKg: '~20',
       colorClass: 'bg-[#c39e6e]',
+      imageSrc: '/images/twisted-handle-kraft-bag-front.png',
     },
     {
       name: 'Food Takeaway Bag',
@@ -121,8 +123,16 @@ export default function Products() {
                   </span>
                 </div>
 
-                {/* Color Swatch Block */}
-                <div className={`w-full h-16 rounded-md mb-4 shadow-[2px_2px_0px_0px_#2b2118_inset] ${product.colorClass}`}></div>
+                {/* Image or Color Swatch Block */}
+                {product.imageSrc ? (
+                  <img
+                    src={product.imageSrc}
+                    alt="Twisted handle kraft shopping bag"
+                    className="w-full h-24 rounded-md mb-4 object-cover border border-ink/10 shadow-sm"
+                  />
+                ) : (
+                  <div className={`w-full h-24 rounded-md mb-4 shadow-[2px_2px_0px_0px_#2b2118_inset] ${product.colorClass}`}></div>
+                )}
 
                 {/* Product Text */}
                 <h4 className="font-serif font-bold text-lg md:text-xl text-ink leading-tight mb-2">
