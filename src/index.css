@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..700;1,9..144,600..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Work+Sans:ital,wght@0,300..900;1,300..900&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Work Sans", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --color-kraft: #cfae7b;
+  --color-kraft-light: #e9dcbd;
+  --color-kraft-dark: #a9835a;
+  --color-ink: #2b2118;
+  --color-moss: #45573a;
+  --color-moss-dark: #33422b;
+  --color-stamp-red: #a33a2c;
+  --color-cream: #f6efdd;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-kraft-light);
+  color: var(--color-ink);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom premium kraft textures and paper card styling */
+.hero-kraft-pattern {
+  background-image: 
+    repeating-linear-gradient(45deg, rgba(43, 33, 24, 0.03) 0px, rgba(43, 33, 24, 0.03) 1px, transparent 1px, transparent 8px),
+    linear-gradient(135deg, #f5ecd6 0%, #d4b483 50%, #99744c 100%);
+}
+
+/* Subtle texture overlays for buttons and strips */
+.paper-texture {
+  background-image: 
+    repeating-linear-gradient(0deg, rgba(43, 33, 24, 0.01) 0px, rgba(43, 33, 24, 0.01) 1px, transparent 1px, transparent 4px);
+}
+
+/* Selection highlight matches ink and cream */
+::selection {
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+}
