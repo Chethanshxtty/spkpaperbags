@@ -1,47 +1,47 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..700;1,9..144,600..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Work+Sans:ital,wght@0,300..900;1,300..900&display=swap');
-
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Fraunces", Georgia, serif;
-  --font-sans: "Work Sans", sans-serif;
-  --font-mono: "Space Mono", monospace;
+  --font-sans: "Poppins", sans-serif;
 
-  --color-kraft: #cfae7b;
-  --color-kraft-light: #e9dcbd;
-  --color-kraft-dark: #a9835a;
+  --color-brown: #8a5a2b;
+  --color-brown-dark: #5c3b1c;
+  --color-cream: #fdf6ea;
+  --color-green: #2e7d32;
+  --color-green-dark: #1f5c23;
+  --color-red: #c1372a;
   --color-ink: #2b2118;
-  --color-moss: #45573a;
-  --color-moss-dark: #33422b;
-  --color-stamp-red: #a33a2c;
-  --color-cream: #f6efdd;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-kraft-light);
+  background-color: var(--color-cream);
   color: var(--color-ink);
+  font-size: 17px;
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom premium kraft textures and paper card styling */
-.hero-kraft-pattern {
-  background-image: 
-    repeating-linear-gradient(45deg, rgba(43, 33, 24, 0.03) 0px, rgba(43, 33, 24, 0.03) 1px, transparent 1px, transparent 8px),
-    linear-gradient(135deg, #f5ecd6 0%, #d4b483 50%, #99744c 100%);
+/* Mobile bottom padding for fixed mobile bar */
+@media (max-width: 699px) {
+  body {
+    padding-bottom: 76px;
+  }
 }
 
-/* Subtle texture overlays for buttons and strips */
-.paper-texture {
-  background-image: 
-    repeating-linear-gradient(0deg, rgba(43, 33, 24, 0.01) 0px, rgba(43, 33, 24, 0.01) 1px, transparent 1px, transparent 4px);
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* Selection highlight matches ink and cream */
-::selection {
-  background-color: var(--color-ink);
-  color: var(--color-cream);
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }

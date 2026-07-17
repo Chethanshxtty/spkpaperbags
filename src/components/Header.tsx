@@ -1,92 +1,40 @@
-import { useState } from 'react';
-import { Menu, X, PhoneCall } from 'lucide-react';
+import { ShoppingBag, Phone } from 'lucide-react';
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const navLinks = [
-    { name: 'Products', href: '#products' },
-    { name: 'Bulk Orders', href: '#bulk' },
-    { name: 'Why Paper', href: '#why' },
-    { name: 'Contact', href: '#contact' },
-  ];
-
   return (
-    <header className="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b-2 border-ink/10 paper-texture select-none">
-      <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-        
-        {/* Brand Stamp & Name */}
+    <header className="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-brown/10 py-4 px-6 shadow-sm transition-all duration-300">
+      <div className="max-w-4xl mx-auto flex items-center justify-between">
         <div className="flex items-center gap-3">
-          {/* Circular Rotated SPK Stamp */}
-          <div className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full border-2 border-dashed border-stamp-red text-stamp-red font-serif font-bold text-lg -rotate-12 bg-cream shadow-sm tracking-wider select-none">
-            SPK
+          <div className="bg-green text-white p-2 rounded-xl shadow-md hover:rotate-6 transition-transform duration-300">
+            <ShoppingBag className="w-5 h-5" />
           </div>
-          <div>
-            <h1 className="font-serif font-bold text-xl md:text-2xl text-ink leading-none">
+          <div className="text-left">
+            <h1 className="text-[20px] sm:text-[22px] font-extrabold text-brown-dark tracking-tight leading-tight">
               SPK Paper Bags
             </h1>
-            <p className="font-mono text-[10px] md:text-xs text-ink/70 mt-0.5 tracking-tight">
-              Basavapatna · Hassan Dist.
+            <p className="text-[12px] sm:text-[13px] text-green font-bold uppercase tracking-wider mt-0.5">
+              Eco-Friendly Packaging
             </p>
           </div>
         </div>
+        
+        {/* Right Side Call Button & Badge */}
+        <div className="flex items-center gap-3">
+          <span className="hidden md:inline-flex items-center gap-1.5 bg-green/10 text-green text-[13px] font-bold px-3 py-1.5 rounded-full border border-green/20">
+            <span className="w-2 h-2 rounded-full bg-green animate-pulse"></span>
+            Basavapatna
+          </span>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8 font-sans font-medium text-sm text-ink/80">
-          {navLinks.map((link) => (
-            <a 
-              key={link.name} 
-              href={link.href}
-              className="hover:text-moss transition-colors duration-150 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-moss hover:after:w-full after:transition-all after:duration-150"
-            >
-              {link.name}
-            </a>
-          ))}
-        </nav>
-
-        {/* Call to Action Button */}
-        <div className="hidden sm:block">
           <a
-            href="#contact"
-            className="inline-flex items-center gap-2 bg-moss hover:bg-moss-dark text-cream font-serif font-semibold text-sm py-2 px-4 rounded border-2 border-ink shadow-[2.5px_2.5px_0px_0px_#2b2118] hover:shadow-[1.5px_1.5px_0px_0px_#2b2118] hover:translate-x-[1px] hover:translate-y-[1px] active:translate-x-[2.5px] active:translate-y-[2.5px] active:shadow-none transition-all duration-150"
+            href="tel:+919008330492"
+            className="flex items-center gap-2 bg-red hover:bg-[#a32b20] text-white text-[14px] sm:text-[15px] font-bold px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 active:scale-95 shrink-0"
           >
-            <PhoneCall className="w-4 h-4" />
-            Get a Quote
+            <Phone className="w-4 h-4 animate-pulse" />
+            <span className="hidden sm:inline">Call: 9008330492</span>
+            <span className="sm:hidden">Call</span>
           </a>
         </div>
-
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden p-1.5 text-ink hover:text-moss focus:outline-none"
-          aria-label="Toggle menu"
-        >
-          {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
       </div>
-
-      {/* Mobile Drawer */}
-      {isOpen && (
-        <div className="md:hidden border-t-2 border-ink/10 bg-cream py-4 px-6 flex flex-col gap-4 shadow-inner">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={() => setIsOpen(false)}
-              className="font-serif font-semibold text-lg text-ink hover:text-moss py-1 border-b border-ink/5"
-            >
-              {link.name}
-            </a>
-          ))}
-          <a
-            href="#contact"
-            onClick={() => setIsOpen(false)}
-            className="text-center bg-moss hover:bg-moss-dark text-cream font-serif font-semibold py-2.5 px-4 rounded border-2 border-ink shadow-[3px_3px_0px_0px_#2b2118]"
-          >
-            Get a Quote
-          </a>
-        </div>
-      )}
     </header>
   );
 }

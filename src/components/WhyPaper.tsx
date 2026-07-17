@@ -1,69 +1,46 @@
-interface Benefit {
-  num: string;
-  title: string;
-  desc: string;
-}
+import { Leaf, Shield, Scale } from 'lucide-react';
 
 export default function WhyPaper() {
-  const benefits: Benefit[] = [
-    {
-      num: '01',
-      title: 'Plastic-Ban Compliance',
-      desc: 'Fully legal and approved by Karnataka state authorities, helping you avoid government fines.',
-    },
-    {
-      num: '02',
-      title: 'Bag Strength & Durability',
-      desc: 'Made with high tensile strength virgin kraft paper to safely carry heavy grocery items or greasy takeaway boxes.',
-    },
-    {
-      num: '03',
-      title: '100% Biodegradable & Local',
-      desc: 'Decomposes naturally in days, protecting local Hassan District agricultural soils and water bodies.',
-    },
-  ];
-
   return (
-    <section id="why" className="py-20 md:py-28 px-4 bg-kraft-light paper-texture border-t-2 border-ink">
-      <div className="max-w-6xl mx-auto">
+    <section className="py-16 px-6 max-w-4xl mx-auto border-b border-brown/10 animate-fade-in-up">
+      <h3 className="text-[28px] font-extrabold text-brown-dark text-center mb-10 tracking-tight">
+        Why Use Paper Bags?
+      </h3>
+      
+      {/* Grid: 1 column default (rows), 3 columns from 700px up */}
+      <div className="grid grid-cols-1 min-[700px]:grid-cols-3 gap-6">
         
-        {/* Section Heading */}
-        <div className="text-center mb-16">
-          <span className="font-mono text-xs uppercase tracking-wider text-moss font-semibold">
-            Environmental & Business Benefits
-          </span>
-          <h3 className="font-serif font-bold text-3xl md:text-4xl lg:text-5xl text-ink mt-2">
-            Why Switch to Paper Bags?
-          </h3>
-          <p className="font-sans text-base text-ink/75 max-w-md mx-auto mt-4 leading-relaxed">
-            Transitioning away from single-use plastics is a smart business decision and an essential ecological duty.
+        {/* Card 1 */}
+        <div className="bg-white border border-brown/10 rounded-2xl p-6 flex flex-col items-center text-center shadow-sm hover:shadow-md transition-all duration-300 hover:border-green/30 transform hover:-translate-y-0.5 group">
+          <div className="flex items-center justify-center bg-green/10 text-green p-4 rounded-2xl mb-4 group-hover:scale-110 transition-transform duration-300">
+            <Leaf className="w-8 h-8" />
+          </div>
+          <h4 className="text-[20px] font-extrabold text-brown-dark">Good For Nature</h4>
+          <p className="text-[17px] text-ink/75 font-semibold mt-2 leading-relaxed">
+            Decomposes naturally in a few days and keeps soil clean.
           </p>
         </div>
 
-        {/* 3-Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {benefits.map((benefit, index) => (
-            <div
-              key={index}
-              className="bg-cream border-2 border-ink rounded-lg p-6 relative shadow-[4px_4px_0px_0px_#2b2118] text-left"
-            >
-              {/* Large Number Watermark */}
-              <div className="font-mono font-bold text-5xl text-stamp-red/15 absolute top-4 right-6 select-none">
-                {benefit.num}
-              </div>
+        {/* Card 2 */}
+        <div className="bg-white border border-brown/10 rounded-2xl p-6 flex flex-col items-center text-center shadow-sm hover:shadow-md transition-all duration-300 hover:border-green/30 transform hover:-translate-y-0.5 group">
+          <div className="flex items-center justify-center bg-green/10 text-green p-4 rounded-2xl mb-4 group-hover:scale-110 transition-transform duration-300">
+            <Shield className="w-8 h-8" />
+          </div>
+          <h4 className="text-[20px] font-extrabold text-brown-dark">Strong and Durable</h4>
+          <p className="text-[17px] text-ink/75 font-semibold mt-2 leading-relaxed">
+            High tensile strength to carry heavy items safely.
+          </p>
+        </div>
 
-              {/* Card Body */}
-              <div className="mt-4">
-                <h4 className="font-serif font-bold text-xl text-ink mb-3">
-                  {benefit.title}
-                </h4>
-                <p className="font-sans text-sm text-ink/80 leading-relaxed">
-                  {benefit.desc}
-                </p>
-              </div>
-
-            </div>
-          ))}
+        {/* Card 3 */}
+        <div className="bg-white border border-brown/10 rounded-2xl p-6 flex flex-col items-center text-center shadow-sm hover:shadow-md transition-all duration-300 hover:border-green/30 transform hover:-translate-y-0.5 group">
+          <div className="flex items-center justify-center bg-green/10 text-green p-4 rounded-2xl mb-4 group-hover:scale-110 transition-transform duration-300">
+            <Scale className="w-8 h-8" />
+          </div>
+          <h4 className="text-[20px] font-extrabold text-brown-dark">100% Legal</h4>
+          <p className="text-[17px] text-ink/75 font-semibold mt-2 leading-relaxed">
+            Full compliance with government plastic ban rules.
+          </p>
         </div>
 
       </div>
